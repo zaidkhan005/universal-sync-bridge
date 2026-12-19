@@ -19,7 +19,7 @@ A free, open-source bridge app that syncs any app's data between a user's own de
 ## 3. Principles (non-negotiable)
 
 1. **Your data, your storage.** No server of ours ever holds readable user data.
-2. **End-to-end encryption.** Data is encrypted on the device before upload, and keys`stay on user devices.
+2. **End-to-end encryption.** Data is encrypted on the device before upload, and keys stay on user devices.
 3. **Never lose data.** Every change is versioned and reversible.
 4. **Never cheat other apps.** No emulating a vendor's cloud, no spoofing its API, no bypassing paywalls, licence checks or DRM. Only an app's own features and the user's own data on the user's own devices are used.
 5. **Be honest.** Each app shows exactly how well it syncs.
