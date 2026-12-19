@@ -19,7 +19,7 @@ A free, open-source bridge app that syncs any app's data between a user's own de
 ## 3. Principles (non-negotiable)
 
 1. **Your data, your storage.** No server of ours ever holds readable user data.
-2. **End-to-end encryption.** Data is encrypted on the device before upload, and keys stay on user devices.
+2. **End-to-end encryption.** Data is encrypted on the device before upload, and keys`stay on user devices.
 3. **Never lose data.** Every change is versioned and reversible.
 4. **Never cheat other apps.** No emulating a vendor's cloud, no spoofing its API, no bypassing paywalls, licence checks or DRM. Only an app's own features and the user's own data on the user's own devices are used.
 5. **Be honest.** Each app shows exactly how well it syncs.
@@ -101,6 +101,19 @@ Rclone is used for transport in the prototype because it already supports a very
 - A printable recovery key is offered at setup.
 - No identifying telemetry.
 
+### Security design prerequisite (must be completed before T1.4 encryption implementation)
+
+A written security design document is required before any encryption code is written. It must cover:
+
+- A documented threat model (assets, actors, trust boundaries, attack scenarios).
+- Key generation (random vs derived) and key derivation (algorithm and parameters).
+- Device enrollment, device revocation, and lost-device handling.
+- Recovery key format and storage.
+- Key rotation policy.
+- Metadata protection (what is visible to the storage provider).
+- Use of established cryptographic libraries only. No custom cryptographic protocol may be invented.
+- Independent security review sign-off before merge.
+
 ## 9. Platforms and technology
 
 | Platform | Approach |
@@ -151,7 +164,7 @@ The same app, layout and wording on every device.
 
 - Profiles may use official or documented methods only.
 - App names are used only to state compatibility. No logos, no implied endorsement, and a clear statement of non-affiliation.
-- With end-to-end encryption and no user data on project servers, privacy-law obligations (for example India's DPDP Act and the EU's GDPR) stay small. Write a privacy policy before launch, and plan properly before ever adding any hosted service.
+- With end-to-end encryption and no user data on project servers, privacy-law obligations (for example India's DPDP Act and the EU's GDPR) are reduced but not eliminated. A privacy policy is still required before launch. Have a lawyer review the policy and any plan before adding a hosted service.
 - Get a lawyer's review before public launch.
 
 **Distribution:** GitHub releases, F-Droid, Google Play, App Store, winget, Homebrew and Flatpak.
@@ -187,7 +200,7 @@ The same app, layout and wording on every device.
 | Storage | Any: major clouds, S3-compatible, NAS or server, local, device-to-device |
 | Business model | Free, no paywalls, donations later |
 | Hosted service | None |
-| Code license | MPL 2.0 |
+| Code licence | MPL 2.0 |
 | Registry licence | CC0 |
 | Core | Rust |
 | UI | Flutter, same design on all platforms |
