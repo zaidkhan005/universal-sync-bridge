@@ -8,7 +8,7 @@ Source of truth: `PROJECT_BIBLE.md` (derived from `Universal Sync Bridge Final P
 
 ## Phase 0 — Foundation (current)
 
-- [ ] T0.1 `done` — Create corrected foundation documents reflecting the full plan (PROJECT_BIBLE, AGENTS, TASKS, DEVELOPMENT_LOG, CONTRIBUTING). *(this change)*
+- [x] T0.1 `done` — Create corrected foundation documents reflecting the full plan (PROJECT_BIBLE, AGENTS, TASKS, DEVELOPMENT_LOG, CONTRIBUTING). *(this change)*
 - [ ] T0.2 `todo` — Set up Rust workspace skeleton (`Cargo.toml`, crate layout).
 - [ ] T0.3 `todo` — Set up Flutter app skeleton.
 - [ ] T0.4 `todo` — Add CI configuration (format, lint, test for Rust and Dart).
@@ -18,19 +18,19 @@ Source of truth: `PROJECT_BIBLE.md` (derived from `Universal Sync Bridge Final P
 - [ ] T0.8 `todo` — Decide the three prototype apps.
 - [ ] T0.9 `todo` — Decide the project name (before Google OAuth verification).
 - [ ] T0.10 `todo` — Decide whether to adopt a contributor agreement.
-- [ ] T0.11 `todo` — Get lawyer review of licence, privacy policy and launch plan.
 
 ## Phase 1 — Core engine
 
 - [ ] T1.1 `todo` — Change log (append-only per device).
 - [ ] T1.2 `todo` — Snapshots and index file.
-- [ ] T1.3 `todo` — Encryption module (encrypt before upload, keys in OS keystore).
-- [ ] T1.4 `todo` — Storage adapter interface (upload, download, list, delete, rename).
-- [ ] T1.5 `todo` — Content-hash chunking (de-dup, delta uploads, resumable).
-- [ ] T1.6 `todo` — Conflict handling framework (per profile: LWW, three-way merge, per-field/CRDT, visible conflict copies).
-- [ ] T1.7 `todo` — Version history and rollback.
-- [ ] T1.8 `todo` — Device enrollment via QR code.
-- [ ] T1.9 `todo` — Printable recovery key at setup.
+- [ ] T1.3 `todo` — Security design document (prerequisite for T1.4). Must include: threat model; key generation; key derivation; device enrollment; device revocation; recovery; key rotation; metadata protection; lost-device handling. Must require established cryptographic libraries and independent review. No custom cryptographic protocol.
+- [ ] T1.4 `todo` — Encryption module (encrypt before upload, keys in OS keystore). *(depends on T1.3 security design approved)*
+- [ ] T1.5 `todo` — Storage adapter interface (upload, download, list, delete, rename).
+- [ ] T1.6 `todo` — Content-hash chunking (de-dup, delta uploads, resumable).
+- [ ] T1.7 `todo` — Conflict handling framework (per profile: LWW, three-way merge, per-field/CRDT, visible conflict copies).
+- [ ] T1.8 `todo` — Version history and rollback.
+- [ ] T1.9 `todo` — Device enrollment via QR code. *(depends on T1.3 security design decisions for enrollment)*
+- [ ] T1.10 `todo` — Printable recovery key at setup. *(depends on T1.3 security design decisions for recovery)*
 
 ## Phase 2 — Connector framework
 
@@ -107,3 +107,7 @@ Source of truth: `PROJECT_BIBLE.md` (derived from `Universal Sync Bridge Final P
 - Opaque iOS apps stay at snapshot level.
 - No live sync with vendor-cloud-only apps.
 - Quality differs between apps; honesty via sync levels.
+
+## Pre-release (legal) — required before public release, not a blocker to engineering
+
+- [ ] T0.11 `todo` — Get lawyer review of licence, privacy policy and launch plan.
