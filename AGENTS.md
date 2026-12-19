@@ -64,6 +64,15 @@ An agent may hold more than one role, but must state which role it acts in when 
 - Update DEVELOPMENT_LOG.md when work completes or a blocker appears.
 - If a task is unclear, ask before coding. Do not guess requirements.
 
+### 4.1 Multi-agent collaboration rules
+
+- Every task has exactly one accountable owner.
+- Each agent works on an isolated branch; never edit `main` directly.
+- Avoid simultaneous edits to the same files; coordinate through the task owner.
+- Every task must state: task ID, scope, acceptance criteria, and test requirements.
+- Security-sensitive changes require independent review by a second agent or reviewer.
+- No agent may merge its own pull request.
+
 ## 5. Safety Requirements
 
 - Never commit secrets, tokens, passwords, or private keys.
