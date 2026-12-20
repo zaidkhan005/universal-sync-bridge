@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MPL-2.0"
+authors = ["Universal Sync Bridge contributors"]
+
+# Add shared dependencies here as tasks are implemented (T1.x).
