@@ -30,3 +30,11 @@ This log records completed work, decisions, blockers, and handoffs. Read it befo
 - **Next steps:** Review and merge PR #2 if approved. Then begin Phase 0 engineering tasks.
 - **Verified:** Document edits only. No code or tests exist yet, so no tests were run.
 - **PR:** PR #2 updated on branch `docs/foundation-revision`. Not merged.
+
+### 2026-12-20 — T0.2 Rust workspace skeleton
+
+- **What was done:** Created Rust workspace skeleton. Root `Cargo.toml` (workspace, resolver 2) with `crates/*` members. Crate `crates/usb-core` (lib, `usb_core`) with module skeletons for `change_log`, `snapshot`, `encryption`, `storage`, `conflict`, `version_history`, plus a `VERSION` constant and one unit test. Added `.gitignore` for Rust/Flutter/IDE/secrets. Branch: `feat/rust-workspace-skeleton`.
+- **Decisions:** Modules are empty placeholders until their T1.x tasks are implemented. Shared dependencies will be added to `[workspace.dependencies]` as needed. `thiserror` removed until first use to keep CI warning-free.
+- **Blockers:** None.
+- **Next steps:** T0.3 Flutter app skeleton; T0.4 CI configuration.
+- **Verified:** `cargo build --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (1 passed), and `cargo fmt --check` all pass. Rust 1.100.1 (stable).
