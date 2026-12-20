@@ -9,7 +9,7 @@ Source of truth: `PROJECT_BIBLE.md` (derived from `Universal Sync Bridge Final P
 ## Phase 0 — Foundation (current)
 
 - [x] T0.1 `done` — Create corrected foundation documents reflecting the full plan (PROJECT_BIBLE, AGENTS, TASKS, DEVELOPMENT_LOG, CONTRIBUTING). *(this change)*
-- [ ] T0.2 `todo` — Set up Rust workspace skeleton (`Cargo.toml`, crate layout).
+- [x] T0.2 `done` — Set up Rust workspace skeleton (`Cargo.toml`, crate layout). Workspace at repo root with `crates/usb-core` (lib). Modules: change_log, snapshot, encryption, storage, conflict, version_history. Verified: cargo build, clippy (-D warnings), cargo test (1 passed), cargo fmt --check all pass.
 - [ ] T0.3 `todo` — Set up Flutter app skeleton.
 - [ ] T0.4 `todo` — Add CI configuration (format, lint, test for Rust and Dart).
 - [ ] T0.5 `todo` — Define binding layer contract document (Rust <-> Dart).
@@ -100,13 +100,6 @@ Source of truth: `PROJECT_BIBLE.md` (derived from `Universal Sync Bridge Final P
 ## Storage specifics
 
 - [ ] T9.1 `todo` — Google Drive: narrow `drive.appdata` scope, allow user-supplied API credentials, complete OAuth verification before public release. Check current rules and per-project quotas.
-
-## Known limits (not tasks, but constraints)
-
-- Simultaneous edits in snapshot-level apps need a version choice.
-- Opaque iOS apps stay at snapshot level.
-- No live sync with vendor-cloud-only apps.
-- Quality differs between apps; honesty via sync levels.
 
 ## Pre-release (legal) — required before public release, not a blocker to engineering
 
